@@ -4,8 +4,13 @@ import br.com.nogueiranogueira.aularefatoracao.solidproject.model.Usuario;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implementação de operações customizadas de usuários.
+ * Encapsula lógica específica de negócio sobre usuários.
+ */
 @Repository
 public class GerenciadorUsuarioRepositoryImpl implements GerenciadorUsuarioRepository {
 
@@ -23,7 +28,7 @@ public class GerenciadorUsuarioRepositoryImpl implements GerenciadorUsuarioRepos
     }
 
     @Override
-    public java.util.List<Usuario> buscarTodos() {
+    public List<Usuario> buscarTodos() {
         return usuarioRepository.findAll();
     }
 
@@ -33,20 +38,20 @@ public class GerenciadorUsuarioRepositoryImpl implements GerenciadorUsuarioRepos
     }
 
     @Override
-    public java.util.List<Usuario> buscarPorFiltroAvançados(String nome, String email, String tipoUsuario) {
-        // Implementação de busca avançada usando critérios específicos
-        throw  new UnsupportedOperationException("Not supported yet.");
+    public List<Usuario> buscarPorFiltroAvancados(String nome, String email, String tipoUsuario) {
+        throw new UnsupportedOperationException("Busca avançada com filtros ainda não foi implementada. Este método será desenvolvido em uma próxima versão.");
     }
 
     @Override
     public long contarUsuariosPorTipo(String tipoUsuario) {
-        // Implementação de contagem de usuários por tipo
-        return usuarioRepository.countByTipo(tipoUsuario);
+        return usuarioRepository.findAll().stream()
+                .filter(u -> u.getTipo().equals(tipoUsuario))
+                .count();
     }
 
     @Override
-    public java.util.List<Object[]> gerarRelatorioUsuariosPorTipo() {
-        // Implementação de geração de relatório de usuários por tipo
-        throw new UnsupportedOperationException("Not supported yet.");
+    public List<Object[]> gerarRelatorioUsuariosPorTipo() {
+        throw new UnsupportedOperationException("Geração de relatório de usuários por tipo ainda não foi implementada. Este método será desenvolvido em uma próxima versão.");
     }
 }
+
